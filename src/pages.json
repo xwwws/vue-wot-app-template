@@ -1,0 +1,90 @@
+{
+  "pages": [
+    {
+      "path": "pages/login/login",
+      "needLogin": false,
+      "style": {
+        "navigationBarTitleText": "登录",
+        "navigationStyle": "custom"
+      }
+    },
+
+    {
+      "path": "pages/testSelect",
+      "needLogin": true,
+      "style": {
+        "navigationBarTitleText": "找车",
+        "navigationStyle": "custom"
+      }
+    }
+  ],
+  "subPackages": [
+    {
+      "root": "pages/webview",
+      "pages": [
+        {
+          "path": "document",
+          "style": {
+            "navigationBarTitleText": ""
+          }
+        }
+      ]
+    }
+  ],
+  "easycom": {
+    "autoscan": true,
+    "custom": {
+      "^wd-(.*)": "wot-design-uni/components/wd-$1/wd-$1.vue",
+      "^(?!z-paging-refresh|z-paging-load-more)z-paging(.*)": "z-paging/components/z-paging$1/z-paging$1.vue"
+    }
+  },
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "app Name 名称",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "backgroundColor": "#FFFFFF"
+  },
+  "tabBar": {
+    "color": "#9F9F9F",
+    "selectedColor": "#f6a04d",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "#fafafb",
+    "list": [
+      {
+        "iconPath": "/static/tabbar/tabbar_icon1.png",
+        "selectedIconPath": "/static/tabbar/tabbar_icon2.png",
+        "pagePath": "pages/example/findACar/findACar",
+        "text": "%tabbar.name1%"
+      },
+      {
+        "iconPath": "/static/tabbar/tabbar_icon3.png",
+        "selectedIconPath": "/static/tabbar/tabbar_icon4.png",
+        "pagePath": "pages/example/transportationLine/transportationLine",
+        "text": "%tabbar.name2%"
+      },
+      {
+        "iconPath": "/static/tabbar/tabbar_icon9.png",
+        "selectedIconPath": "/static/tabbar/tabbar_icon10.png",
+        "pagePath": "pages/mine/customerServiceStaff/customerServiceStaff",
+        "text": "%tabbar.name5%"
+      },
+      {
+        "iconPath": "/static/tabbar/tabbar_icon5.png",
+        "selectedIconPath": "/static/tabbar/tabbar_icon6.png",
+        "pagePath": "pages/example/order/order",
+        "text": "%tabbar.name3%"
+      },
+      {
+        "iconPath": "/static/tabbar/tabbar_icon7.png",
+        "selectedIconPath": "/static/tabbar/tabbar_icon8.png",
+        "pagePath": "pages/example/mine/mine",
+        "text": "%tabbar.name4%"
+      }
+    ]
+  },
+  "app-plus": {
+    "android": {
+      "manifest": {}
+    }
+  }
+}

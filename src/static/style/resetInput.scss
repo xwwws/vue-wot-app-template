@@ -1,0 +1,80 @@
+:deep(.wd-input.is-cell) {
+  gap: 10rpx;
+  align-items: center;
+
+  .wd-input__label {
+  }
+
+  .wd-input__body {
+    .wd-input__value {
+      padding: 0;
+      overflow: hidden;
+      font-size: 28rpx;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 1;
+      border: 1px solid #e6e6e6;
+      border-radius: 200rpx;
+    }
+
+    .wd-input__inner {
+      height: 62rpx;
+      padding-left: 15rpx;
+    }
+
+    .wd-input__value {
+      align-items: stretch;
+
+      .wd-input__suffix {
+        display: flex;
+        align-items: center;
+        padding: 0 15rpx;
+        font-size: 24rpx;
+        color: #454545;
+
+        .wd-cell__wrapper {
+          padding: 0;
+
+          .wd-cell__body {
+            padding: 0;
+            border: none;
+          }
+        }
+
+        .wd-select-picker {
+          .wd-cell__value {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24rpx;
+            color: #454545;
+          }
+
+          .wd-select-picker__arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            &::before {
+              font-size: 24rpx;
+            }
+          }
+          .wd-select-picker__cell {
+            padding: 0;
+          }
+        }
+      }
+    }
+  }
+}
+
+:deep(.wd-input.is-cell.is-disabled) {
+  .wd-input__body {
+    .wd-input__value {
+      background-color: #f4f4f4;
+    }
+  }
+}
+:deep(.wd-input__label.is-required::after) {
+  top: 18rpx !important;
+}

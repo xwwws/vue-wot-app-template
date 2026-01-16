@@ -1,0 +1,13 @@
+:deep(.wd-cell) {
+  .wd-cell__wrapper {
+    align-items: center;
+    .wd-cell__left {
+      flex: 0 1 auto;
+    }
+    .wd-cell__right {
+      .wd-cell__error-message {
+        text-align: right;
+      }
+    }
+  }
+}

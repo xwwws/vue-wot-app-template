@@ -1,0 +1,25 @@
+* {
+  font-family: "Alibaba PuHuiTi 3.0";
+}
+/* #ifndef APP-PLUS-NVUE || APP-NVUE */
+:root {
+  --design-width: 375; /* 设计稿基准宽度 */
+}
+
+$primary-color: var(--wot-color-theme);
+
+@font-face {
+  // 阿里妈妈数黑体
+  font-family: "ALMMSHT";
+  font-style: normal;
+  font-weight: normal;
+  src: url("./../font/almmsht.ttf");
+}
+
+@font-face {
+  // 阿里粑粑普惠体
+  font-family: "Alibaba PuHuiTi 3.0";
+  font-style: normal;
+  font-weight: normal;
+  src: url("./../font/AlibabaPuHuiTi-3-55.ttf");
+}

@@ -1,0 +1,584 @@
+diff --git a/.stylelintrc.json b/.stylelintrc.json
+index 03ce231..985d9c5 100644
+--- a/.stylelintrc.json
++++ b/.stylelintrc.json
+@@ -27,0 +28 @@
++    "declaration-property-value-no-unknown": null,
+diff --git a/eslint.config.mjs b/eslint.config.mjs
+index 59a8378..f4fb8cc 100644
+--- a/eslint.config.mjs
++++ b/eslint.config.mjs
+@@ -46,16 +46 @@ export default [
+-          endOfLine: "auto", // 自动识别换行符
+-        },
+-        {
+-          overrides: [
+-            {
+-              files: ["*.js", "*.mjs", "*.ts", "*.vue"], // 适配你的文件类型
+-              options: {
+-                printWidth: 1000, // 与 prettier.config.mjs 一致，避免强制换行
+-                tabWidth: 2, // 保持缩进一致，避免缩进冲突
+-                // 关键：禁用 Prettier 的换行检测（linebreak-style）
+-                linebreakStyle: "off",
+-                // 若仍报错缩进，可添加：
+-                // indent: false
+-              },
+-            },
+-          ],
++          usePrettierrc: true // 使用独立的prettier.config.mjs文件
+@@ -73 +58 @@ export default [
+-      "bracketSpacing": true,
++      "@typescript-eslint/ban-types": "off", // 禁用未找到的TypeScript规则
+@@ -94 +79 @@ export default [
+-      "@typescript-eslint/no-unused-vars": 0,  //
++      "@typescript-eslint/no-unused-vars": 0,  // 允许未使用的变量
+@@ -98,0 +84 @@ export default [
++      "@typescript-eslint/ban-types": "off", // 禁用ban-types规则
+diff --git a/src/App.vue b/src/App.vue
+index 85c7cb0..d990f25 100644
+--- a/src/App.vue
++++ b/src/App.vue
+@@ -5 +4,0 @@ import { getToken } from "@/utils/storage";
+-
+@@ -29 +28 @@ const isLogin = () => {
+-    navigateToHome()
++    navigateToHome();
+@@ -33 +32 @@ const isLogin = () => {
+-    closeSplashscreen()
++    closeSplashscreen();
+@@ -38 +36,0 @@ const isLogin = () => {
+-
+@@ -58 +55,0 @@ const navigateToHome = () => {
+-
+@@ -75,5 +72 @@ onLaunch(() => {
+-  isLogin()
+-});
+-onShow(() => {
+-});
+-onHide(() => {
++  isLogin();
+@@ -80,0 +74,2 @@ onHide(() => {
++onShow(() => {});
++onHide(() => {});
+diff --git a/src/env.d.ts b/src/env.d.ts
+index 7460a14..c662202 100644
+--- a/src/env.d.ts
++++ b/src/env.d.ts
+@@ -3,5 +3,4 @@
+-declare module '*.vue' {
+-  import { DefineComponent } from 'vue'
+-  // eslint-disable-next-line @typescript-eslint/no-explicit-any, @typescript-eslint/ban-types
+-  const component: DefineComponent<{}, {}, any>
+-  export default component
++declare module "*.vue" {
++  import { type DefineComponent } from "vue";
++  const component: DefineComponent<{}, {}, any>;
++  export default component;
+diff --git a/src/locale/index.ts b/src/locale/index.ts
+index 19f0179..438389b 100644
+--- a/src/locale/index.ts
++++ b/src/locale/index.ts
+@@ -9 +9 @@ const i18n = createI18n({
+-	locale: getLocale(),
++  locale: getLocale(),
+@@ -11,6 +11,6 @@ const i18n = createI18n({
+-	messages: {
+-		"zh-CN": zhCN,
+-		"ru-RU": ruRU,
+-	},
+-	legacy: false,
+-	globalInjection: true,
++  messages: {
++    "zh-CN": zhCN,
++    "ru-RU": ruRU,
++  },
++  legacy: false,
++  globalInjection: true,
+@@ -19 +18,0 @@ export default i18n;
+-
+diff --git a/src/locale/ru.ts b/src/locale/ru.ts
+index 29c8b26..b87b3e8 100644
+--- a/src/locale/ru.ts
++++ b/src/locale/ru.ts
+@@ -3,4 +3 @@ import base from "@/locale/ru/base";
+-
+-export default {
+-  base,
+-};
++export default { base };
+diff --git a/src/locale/ru/base.ts b/src/locale/ru/base.ts
+index a93852b..bc4315d 100644
+--- a/src/locale/ru/base.ts
++++ b/src/locale/ru/base.ts
+@@ -3,2 +3,2 @@ export default {
+-  takePhone: 'фотографирова',
+-  album: 'фотоальб',
++  takePhone: "фотографирова",
++  album: "фотоальб",
+@@ -11 +11 @@ export default {
+-  contactUs:'Диалог',
++  contactUs: "Диалог",
+@@ -96,2 +96,4 @@ export default {
+-    titleTip: "Во врем ваш зарегистрирова плюрипотентн использова домохозяйств и, вы нужн пройт через кликнул под страниц соглас нажм онлайн-подписа 《DuoTrans политик конфиденциальн》, прош вам прослед, внимательн почита, полност поня стат договор посл содержан, клика снов соглас (особен в жирн логотип услов, пот что эт услов могут четк ваш должн выполня обязательств ил ваш прав что-то ограничен).",
+-    notice: "Обратите внимание: если вы не согласны с вышеуказанной политикой конфиденциальности или с какими-либо из этих соглашений, пожалуйста, прекратите регистрацию.Если вы читаете и нажимаете на согласие, то это означает, что вы в полной мере прочитали, поняли и приняли все ее содержимое, а также означает, что вы согласны с тем, что дуотранс может обрадовать вашу личную информацию в соответствии с вышеуказанной политикой конфиденциальности.Если у вас есть вопросы по поводу политики конфиденциальности выше этой, вы можете обратиться в службу поддержки клиентов.",
++    titleTip:
++      "Во врем ваш зарегистрирова плюрипотентн использова домохозяйств и, вы нужн пройт через кликнул под страниц соглас нажм онлайн-подписа 《DuoTrans политик конфиденциальн》, прош вам прослед, внимательн почита, полност поня стат договор посл содержан, клика снов соглас (особен в жирн логотип услов, пот что эт услов могут четк ваш должн выполня обязательств ил ваш прав что-то ограничен).",
++    notice:
++      "Обратите внимание: если вы не согласны с вышеуказанной политикой конфиденциальности или с какими-либо из этих соглашений, пожалуйста, прекратите регистрацию.Если вы читаете и нажимаете на согласие, то это означает, что вы в полной мере прочитали, поняли и приняли все ее содержимое, а также означает, что вы согласны с тем, что дуотранс может обрадовать вашу личную информацию в соответствии с вышеуказанной политикой конфиденциальности.Если у вас есть вопросы по поводу политики конфиденциальности выше этой, вы можете обратиться в службу поддержки клиентов.",
+diff --git a/src/locale/zh.ts b/src/locale/zh.ts
+index d397cdf..d2be633 100644
+--- a/src/locale/zh.ts
++++ b/src/locale/zh.ts
+@@ -3,5 +3 @@ import base from "@/locale/zh/base";
+-
+-
+-export default {
+-  base,
+-};
++export default { base };
+diff --git a/src/locale/zh/base.ts b/src/locale/zh/base.ts
+index ca9898f..dcf3ab7 100644
+--- a/src/locale/zh/base.ts
++++ b/src/locale/zh/base.ts
+@@ -11 +11 @@ export default {
+-  contactUs:'联系客服',
++  contactUs: "联系客服",
+@@ -95,2 +95,4 @@ export default {
+-    titleTip: "在您注册成为多能运用户的过程中，您需要通过点击页面下方的同意按扭在线签署《多能运隐私政策》，请您务必仔细阅读、充分理解该条款内容后，再点击同意(尤其是以粗体标识的条款，因为这些条款可能会明确您应履行的义务或对您的权利有所限制)。",
+-    notice: "请您注意:如果您不同意上述隐私政策或其中任何约定，请您停止注册。如果您阅读并点击同意，即表示您已充分阅读、理解并接受其全部内容，并表明您也同意多能运可以依据以上隐私政策来处理您的个人信息。如您对以上隐私政策有任何疑问，您可联系多能运客服。",
++    titleTip:
++      "在您注册成为多能运用户的过程中，您需要通过点击页面下方的同意按扭在线签署《多能运隐私政策》，请您务必仔细阅读、充分理解该条款内容后，再点击同意(尤其是以粗体标识的条款，因为这些条款可能会明确您应履行的义务或对您的权利有所限制)。",
++    notice:
++      "请您注意:如果您不同意上述隐私政策或其中任何约定，请您停止注册。如果您阅读并点击同意，即表示您已充分阅读、理解并接受其全部内容，并表明您也同意多能运可以依据以上隐私政策来处理您的个人信息。如您对以上隐私政策有任何疑问，您可联系多能运客服。",
+diff --git a/src/pages/login/login.vue b/src/pages/login/login.vue
+index c582df4..88ce83e 100644
+--- a/src/pages/login/login.vue
++++ b/src/pages/login/login.vue
+@@ -4,3 +4 @@ import { ref, onMounted, defineOptions, nextTick } from "vue";
+-defineOptions({
+-  name: "login"
+-});
++defineOptions({ name: "login" });
+@@ -17,2 +15 @@ const props = withDefaults(defineProps<{}>(), {});
+-.login {
+-}
++/* Login page styles will be added here */
+diff --git a/src/pages/webview/document.vue b/src/pages/webview/document.vue
+index b8ca954..790a1bf 100644
+--- a/src/pages/webview/document.vue
++++ b/src/pages/webview/document.vue
+@@ -2 +2 @@
+-  <web-view :src="url"></web-view>
++  <web-view :src="url" />
+diff --git a/src/pages/webview/map.vue b/src/pages/webview/map.vue
+index a7c17d1..b8697e3 100644
+--- a/src/pages/webview/map.vue
++++ b/src/pages/webview/map.vue
+@@ -11,3 +11 @@ setPageTitle(t("pageTitles.orderDriverLocation"));
+-defineOptions({
+-  name: "MapWebview",
+-});
++defineOptions({ name: "MapWebview" });
+@@ -39,0 +38 @@ onLoad((option) => {
++/* Map webview container */
+@@ -40,0 +40,2 @@ onLoad((option) => {
++  width: 100%;
++  height: 100vh;
+diff --git a/src/shime-uni.d.ts b/src/shime-uni.d.ts
+index 5ecbb26..c80052b 100644
+--- a/src/shime-uni.d.ts
++++ b/src/shime-uni.d.ts
+@@ -1 +1 @@
+-export {}
++export {};
+@@ -6 +6 @@ declare module "vue" {
+-}
+\ No newline at end of file
++}
+diff --git a/src/static/style/common.scss b/src/static/style/common.scss
+index f176831..efd3b66 100644
+--- a/src/static/style/common.scss
++++ b/src/static/style/common.scss
+@@ -2 +2 @@
+-	font-family: "Alibaba PuHuiTi 3.0";
++	font-family: "Alibaba PuHuiTi 3.0", sans-serif;
+diff --git a/src/static/style/resetInput.scss b/src/static/style/resetInput.scss
+index d44b689..311c841 100644
+--- a/src/static/style/resetInput.scss
++++ b/src/static/style/resetInput.scss
+@@ -5,3 +4,0 @@
+-  .wd-input__label {
+-  }
+-
+@@ -9,0 +7 @@
++      align-items: stretch;
+@@ -18,9 +15,0 @@
+-    }
+-
+-    .wd-input__inner {
+-      height: 62rpx;
+-      padding-left: 15rpx;
+-    }
+-
+-    .wd-input__value {
+-      align-items: stretch;
+@@ -67,0 +57,5 @@
++
++    .wd-input__inner {
++      height: 62rpx;
++      padding-left: 15rpx;
++    }
+@@ -74 +67,0 @@
+-
+diff --git a/src/types/env.d.ts b/src/types/env.d.ts
+index 01bdf8a..ccc41b9 100644
+--- a/src/types/env.d.ts
++++ b/src/types/env.d.ts
+@@ -3,16 +3,16 @@ interface ImportMetaEnv {
+-    /**
+-     * 应用端口
+-     */
+-    VITE_APP_PORT: number;
+-    /**
+-     * API 基础路径
+-     */
+-    VITE_APP_BASE_API: string;
+-    /**
+-     * API 服务器的 URL
+-     */
+-    VITE_APP_API_URL: string;
+-    /**
+-     * webview官网url
+-     */
+-    VITE_APP_WEBVIEW_URL: string;
++  /**
++   * 应用端口
++   */
++  VITE_APP_PORT: number;
++  /**
++   * API 基础路径
++   */
++  VITE_APP_BASE_API: string;
++  /**
++   * API 服务器的 URL
++   */
++  VITE_APP_API_URL: string;
++  /**
++   * webview官网url
++   */
++  VITE_APP_WEBVIEW_URL: string;
+@@ -20,2 +20,2 @@ interface ImportMetaEnv {
+-	// VITE__APP_VERSION: string;
+-  }
++  // VITE__APP_VERSION: string;
++}
+@@ -23,2 +23,2 @@ interface ImportMetaEnv {
+-  interface ImportMeta {
+-    readonly env: ImportMetaEnv;
++interface ImportMeta {
++  readonly env: ImportMetaEnv;
+diff --git a/src/types/global.d.ts b/src/types/global.d.ts
+index 4674c2e..e351583 100644
+--- a/src/types/global.d.ts
++++ b/src/types/global.d.ts
+@@ -42 +41,0 @@ export {};
+-  
+\ No newline at end of file
+diff --git a/src/utils/MapHooks/carSource.ts b/src/utils/MapHooks/carSource.ts
+index f7993a7..715ea31 100644
+--- a/src/utils/MapHooks/carSource.ts
++++ b/src/utils/MapHooks/carSource.ts
+@@ -14,3 +14 @@ export const useCarSourceMap = () => {
+-  return {
+-    carStatusType,
+-  };
++  return { carStatusType };
+diff --git a/src/utils/MapHooks/index.ts b/src/utils/MapHooks/index.ts
+index 797385d..5b7ecfa 100644
+--- a/src/utils/MapHooks/index.ts
++++ b/src/utils/MapHooks/index.ts
+@@ -10 +10 @@ export const getMapsLabel = (value: any, maps: any[], debuggerFlag = false) => {
+-  if (!value) return '-';
++  if (!value) return "-";
+diff --git a/src/utils/navigateUtils.ts b/src/utils/navigateUtils.ts
+index e3dd76c..8c18ed6 100644
+--- a/src/utils/navigateUtils.ts
++++ b/src/utils/navigateUtils.ts
+@@ -37 +37 @@ export const navigateTo = (
+-  options?: UniApp.NavigateToOptions
++  options?: UniApp.NavigateToOptions,
+@@ -43 +43 @@ export const navigateTo = (
+-    if (isNavigating || (now - lastNavigateTime < DEFAULT_DEBOUNCE_TIME)) {
++    if (isNavigating || now - lastNavigateTime < DEFAULT_DEBOUNCE_TIME) {
+@@ -45 +45 @@ export const navigateTo = (
+-      reject(new Error('操作过于频繁，请稍后再试'));
++      reject(new Error("操作过于频繁，请稍后再试"));
+@@ -71 +71 @@ export const navigateTo = (
+-      }
++      },
+@@ -83 +83,5 @@ export const navigateTo = (
+-export const redirectTo = (url: string, params?: Record<string, any>, options?: UniApp.RedirectToOptions): Promise<any> => {
++export const redirectTo = (
++  url: string,
++  params?: Record<string, any>,
++  options?: UniApp.RedirectToOptions,
++): Promise<any> => {
+@@ -86 +90 @@ export const redirectTo = (url: string, params?: Record<string, any>, options?:
+-    
++
+@@ -91 +95 @@ export const redirectTo = (url: string, params?: Record<string, any>, options?:
+-      fail: (err) => reject(err)
++      fail: (err) => reject(err),
+@@ -103 +107,5 @@ export const redirectTo = (url: string, params?: Record<string, any>, options?:
+-export const reLaunch = (url: string, params?: Record<string, any>, options?: UniApp.ReLaunchOptions): Promise<any> => {
++export const reLaunch = (
++  url: string,
++  params?: Record<string, any>,
++  options?: UniApp.ReLaunchOptions,
++): Promise<any> => {
+@@ -106 +114 @@ export const reLaunch = (url: string, params?: Record<string, any>, options?: Un
+-    
++
+@@ -111 +119 @@ export const reLaunch = (url: string, params?: Record<string, any>, options?: Un
+-      fail: (err) => reject(err)
++      fail: (err) => reject(err),
+@@ -129 +137 @@ export const switchTab = (url: string, options?: UniApp.SwitchTabOptions): Promi
+-      fail: (err) => reject(err)
++      fail: (err) => reject(err),
+@@ -140 +148,4 @@ export const switchTab = (url: string, options?: UniApp.SwitchTabOptions): Promi
+-export const navigateBack = (delta: number = 1, options?: UniApp.NavigateBackOptions): Promise<any> => {
++export const navigateBack = (
++  delta: number = 1,
++  options?: UniApp.NavigateBackOptions,
++): Promise<any> => {
+@@ -146 +157 @@ export const navigateBack = (delta: number = 1, options?: UniApp.NavigateBackOpt
+-      fail: (err) => reject(err)
++      fail: (err) => reject(err),
+@@ -161 +172 @@ const buildUrlWithParams = (url: string, params?: Record<string, any>): string =
+-  
++
+@@ -163 +174 @@ const buildUrlWithParams = (url: string, params?: Record<string, any>): string =
+-  const hasQuery = url.includes('?');
++  const hasQuery = url.includes("?");
+@@ -165 +176 @@ const buildUrlWithParams = (url: string, params?: Record<string, any>): string =
+-  
++
+@@ -171 +182 @@ const buildUrlWithParams = (url: string, params?: Record<string, any>): string =
+-    if (typeof value === 'object' && value !== null) {
++    if (typeof value === "object" && value !== null) {
+@@ -174 +185 @@ const buildUrlWithParams = (url: string, params?: Record<string, any>): string =
+-    
++
+@@ -176 +187 @@ const buildUrlWithParams = (url: string, params?: Record<string, any>): string =
+-    const separator = hasQuery && index === 0 ? '&' : index === 0 ? '?' : '&';
++    const separator = hasQuery && index === 0 ? "&" : index === 0 ? "?" : "&";
+@@ -179 +190 @@ const buildUrlWithParams = (url: string, params?: Record<string, any>): string =
+-  
++
+@@ -193 +204 @@ export const getPageParams = (): Record<string, any> => {
+-  
++
+@@ -197 +208 @@ export const getPageParams = (): Record<string, any> => {
+-  
++
+@@ -200 +211 @@ export const getPageParams = (): Record<string, any> => {
+-  Object.keys(options).forEach(key => {
++  Object.keys(options).forEach((key) => {
+@@ -203,3 +214,5 @@ export const getPageParams = (): Record<string, any> => {
+-    if (typeof value === 'string' && 
+-        (value.startsWith('{') && value.endsWith('}') || 
+-         value.startsWith('[') && value.endsWith(']'))) {
++    if (
++      typeof value === "string" &&
++      ((value.startsWith("{") && value.endsWith("}")) ||
++        (value.startsWith("[") && value.endsWith("]")))
++    ) {
+@@ -216 +229 @@ export const getPageParams = (): Record<string, any> => {
+-  
++
+@@ -225,3 +238 @@ export const getPageParams = (): Record<string, any> => {
+-export const parseQueryString = (
+-  input: string | Record<string, any>
+-): Record<string, any> => {
++export const parseQueryString = (input: string | Record<string, any>): Record<string, any> => {
+@@ -229 +240 @@ export const parseQueryString = (
+-  if (typeof input === 'object' && input !== null) {
++  if (typeof input === "object" && input !== null) {
+@@ -262 +273 @@ export const parseQueryString = (
+-  if (!queryStr || queryStr.trim() === '') return {};
++  if (!queryStr || queryStr.trim() === "") return {};
+@@ -265 +276 @@ export const parseQueryString = (
+-  const paramPairs = queryStr.split('&');
++  const paramPairs = queryStr.split("&");
+@@ -269 +280 @@ export const parseQueryString = (
+-    const [keyPart, ...valueParts] = pair.split('=');
++    const [keyPart, ...valueParts] = pair.split("=");
+@@ -271 +282 @@ export const parseQueryString = (
+-    const valueStr = valueParts.join('=');
++    const valueStr = valueParts.join("=");
+@@ -300,2 +311,2 @@ export const pageHelper = {
+-  parseQueryString
+-};
+\ No newline at end of file
++  parseQueryString,
++};
+diff --git a/src/utils/numberUtils.ts b/src/utils/numberUtils.ts
+index c48096b..1fbc7ba 100644
+--- a/src/utils/numberUtils.ts
++++ b/src/utils/numberUtils.ts
+@@ -19 +19 @@ export function cleanNumberString(value, options = {}) {
+-    keepEmptyAsEmpty: true  // 新增：清空时保持为空字符串
++    keepEmptyAsEmpty: true, // 新增：清空时保持为空字符串
+@@ -25,2 +25,2 @@ export function cleanNumberString(value, options = {}) {
+-  if (typeof value !== 'string') {
+-    value = String(value || '');
++  if (typeof value !== "string") {
++    value = String(value || "");
+@@ -34 +34 @@ export function cleanNumberString(value, options = {}) {
+-  if (config.allowNegative && cleaned.startsWith('-')) {
++  if (config.allowNegative && cleaned.startsWith("-")) {
+@@ -40,2 +40,2 @@ export function cleanNumberString(value, options = {}) {
+-  if (cleaned === '') {
+-    return config.keepEmptyAsEmpty ? '' : '0';
++  if (cleaned === "") {
++    return config.keepEmptyAsEmpty ? "" : "0";
+@@ -47 +47 @@ export function cleanNumberString(value, options = {}) {
+-    cleaned = cleaned.replace(/[^\d.]/g, '');
++    cleaned = cleaned.replace(/[^\d.]/g, "");
+@@ -50,2 +50,2 @@ export function cleanNumberString(value, options = {}) {
+-    if (cleaned === '') {
+-      return config.keepEmptyAsEmpty ? '' : '0';
++    if (cleaned === "") {
++      return config.keepEmptyAsEmpty ? "" : "0";
+@@ -55 +55 @@ export function cleanNumberString(value, options = {}) {
+-    const parts = cleaned.split('.');
++    const parts = cleaned.split(".");
+@@ -57 +57 @@ export function cleanNumberString(value, options = {}) {
+-      cleaned = parts[0] + '.' + parts.slice(1).join('');
++      cleaned = parts[0] + "." + parts.slice(1).join("");
+@@ -61,2 +61,2 @@ export function cleanNumberString(value, options = {}) {
+-    if (cleaned.includes('.')) {
+-      const [integerPart, decimalPart] = cleaned.split('.');
++    if (cleaned.includes(".")) {
++      const [integerPart, decimalPart] = cleaned.split(".");
+@@ -64 +64 @@ export function cleanNumberString(value, options = {}) {
+-        cleaned = integerPart + '.' + decimalPart.substring(0, config.maxDecimalPlaces);
++        cleaned = integerPart + "." + decimalPart.substring(0, config.maxDecimalPlaces);
+@@ -69,2 +69,2 @@ export function cleanNumberString(value, options = {}) {
+-    if (cleaned.startsWith('.')) {
+-      cleaned = '0' + cleaned;
++    if (cleaned.startsWith(".")) {
++      cleaned = "0" + cleaned;
+@@ -74,2 +74,2 @@ export function cleanNumberString(value, options = {}) {
+-    if (cleaned.includes('.')) {
+-      const [integerPart, decimalPart] = cleaned.split('.');
++    if (cleaned.includes(".")) {
++      const [integerPart, decimalPart] = cleaned.split(".");
+@@ -77,2 +77,2 @@ export function cleanNumberString(value, options = {}) {
+-        const trimmedInteger = integerPart.replace(/^0+/, '');
+-        cleaned = (trimmedInteger || '0') + '.' + decimalPart;
++        const trimmedInteger = integerPart.replace(/^0+/, "");
++        cleaned = (trimmedInteger || "0") + "." + decimalPart;
+@@ -83,3 +83,3 @@ export function cleanNumberString(value, options = {}) {
+-        cleaned = cleaned.replace(/^0+/, '');
+-        if (cleaned === '') {
+-          cleaned = '0';
++        cleaned = cleaned.replace(/^0+/, "");
++        if (cleaned === "") {
++          cleaned = "0";
+@@ -91 +91 @@ export function cleanNumberString(value, options = {}) {
+-    cleaned = cleaned.replace(/[^\d]/g, '');
++    cleaned = cleaned.replace(/[^\d]/g, "");
+@@ -94,2 +94,2 @@ export function cleanNumberString(value, options = {}) {
+-    if (cleaned === '') {
+-      return config.keepEmptyAsEmpty ? '' : '0';
++    if (cleaned === "") {
++      return config.keepEmptyAsEmpty ? "" : "0";
+@@ -100,3 +100,3 @@ export function cleanNumberString(value, options = {}) {
+-      cleaned = cleaned.replace(/^0+/, '');
+-      if (cleaned === '') {
+-        cleaned = '0';
++      cleaned = cleaned.replace(/^0+/, "");
++      if (cleaned === "") {
++        cleaned = "0";
+@@ -108,2 +108,2 @@ export function cleanNumberString(value, options = {}) {
+-  if (isNegative && cleaned !== '0' && cleaned !== '') {
+-    cleaned = '-' + cleaned;
++  if (isNegative && cleaned !== "0" && cleaned !== "") {
++    cleaned = "-" + cleaned;
+@@ -123,2 +123,2 @@ export function setCleanedNumber(reactiveObj, key, value, options = {}) {
+-  if (!reactiveObj || typeof reactiveObj !== 'object') {
+-    console.warn('setCleanedNumber: reactiveObj 必须是一个对象');
++  if (!reactiveObj || typeof reactiveObj !== "object") {
++    console.warn("setCleanedNumber: reactiveObj 必须是一个对象");
+@@ -132 +132 @@ export function setCleanedNumber(reactiveObj, key, value, options = {}) {
+-}
+\ No newline at end of file
++}
+diff --git a/src/utils/pageUtils.ts b/src/utils/pageUtils.ts
+index 563dec1..7a9dfcf 100644
+--- a/src/utils/pageUtils.ts
++++ b/src/utils/pageUtils.ts
+@@ -2,3 +2 @@ export const setPageTitle = (title: string) => {
+-  uni.setNavigationBarTitle({
+-    title
+-  });
++  uni.setNavigationBarTitle({ title });
+@@ -7,2 +4,0 @@ export const setPageTitle = (title: string) => {
+-
+-
+diff --git a/src/utils/request/request.ts b/src/utils/request/request.ts
+index ff2de68..e79bc8d 100644
+--- a/src/utils/request/request.ts
++++ b/src/utils/request/request.ts
+@@ -74,2 +74 @@ export default function request<T>(options: UniApp.RequestOptions): Promise<T> {
+-      complete: () => {
+-      },
++      complete: () => {},
+diff --git a/src/utils/storage.ts b/src/utils/storage.ts
+index 0e906fb..1cd0777 100644
+--- a/src/utils/storage.ts
++++ b/src/utils/storage.ts
+@@ -72,2 +72,2 @@ export function clearAllCaches() {
+-  uni.setStorageSync('app_installed', "1");
+-  uni.setStorageSync('privacy_agreed', true);
++  uni.setStorageSync("app_installed", "1");
++  uni.setStorageSync("privacy_agreed", true);
+diff --git a/src/utils/utils.ts b/src/utils/utils.ts
+index 5c2b84d..873b26d 100644
+--- a/src/utils/utils.ts
++++ b/src/utils/utils.ts
+@@ -1,6 +1,5 @@
+-import dayjs from 'dayjs'
+-import utc from 'dayjs/plugin/utc'
+-import timezone from 'dayjs/plugin/timezone'
+-dayjs.extend(utc) // 激活 utc 插件
+-dayjs.extend(timezone) // 激活 timezone 插件
+-
++import dayjs from "dayjs";
++import utc from "dayjs/plugin/utc";
++import timezone from "dayjs/plugin/timezone";
++dayjs.extend(utc); // 激活 utc 插件
++dayjs.extend(timezone); // 激活 timezone 插件
+@@ -14,4 +13,4 @@ export function getIsWorkTime(time) {
+-  const currentTime = dayjs().tz('Asia/Shanghai');
+-  const workStartTime = currentTime.set('hour', 10).set('minute', 0).set('second', 0);
+-  const workEndTime = currentTime.set('hour', 18).set('minute', 0).set('second', 0);
+-  const timeToCheck = dayjs(time).tz('Asia/Shanghai');
++  const currentTime = dayjs().tz("Asia/Shanghai");
++  const workStartTime = currentTime.set("hour", 10).set("minute", 0).set("second", 0);
++  const workEndTime = currentTime.set("hour", 18).set("minute", 0).set("second", 0);
++  const timeToCheck = dayjs(time).tz("Asia/Shanghai");
+@@ -25 +24 @@ export function getCurrentTimeZone() {
+-  const utcOffset = dayjs().utcOffset()
++  const utcOffset = dayjs().utcOffset();
+@@ -28,2 +27,2 @@ export function getCurrentTimeZone() {
+-  const utcOffsetHour = utcOffset / 60
+-  return utcOffsetHour
++  const utcOffsetHour = utcOffset / 60;
++  return utcOffsetHour;
+@@ -51,2 +50,2 @@ export const getLocale = () => {
+-  const locale = uni.getLocale()
+-  return locale === 'zh-Hans' ? 'zh-CN' : locale
++  const locale = uni.getLocale();
++  return locale === "zh-Hans" ? "zh-CN" : locale;

@@ -1,0 +1,115 @@
+// Tailwind CSS 风格的 Flex 容器基础样式
+
+.w-100 {
+  width: 100%;
+}
+.w-75 {
+  width: 75%;
+}
+.w-50 {
+  width: 50%;
+}
+.w-25 {
+  width: 25%;
+}
+.p-0 {
+  padding: 0;
+}
+.p-10 {
+  padding: 10rpx;
+}
+.p-15 {
+  padding: 15rpx;
+}
+.p-20 {
+  padding: 20rpx;
+}
+.p-25 {
+  padding: 25rpx;
+}
+.p-30 {
+  padding: 30rpx;
+}
+.p-35 {
+  padding: 35rpx;
+}
+.p-40 {
+  padding: 40rpx;
+}
+
+// 水平方向内边距
+.p-x-5 {
+  padding-right: 5rpx;
+  padding-left: 5rpx;
+}
+.p-x-10 {
+  padding-right: 10rpx;
+  padding-left: 10rpx;
+}
+.p-x-15 {
+  padding-right: 15rpx;
+  padding-left: 15rpx;
+}
+.p-x-20 {
+  padding-right: 20rpx;
+  padding-left: 20rpx;
+}
+.p-x-25 {
+  padding-right: 25rpx;
+  padding-left: 25rpx;
+}
+.p-x-30 {
+  padding-right: 30rpx;
+  padding-left: 30rpx;
+}
+.p-x-35 {
+  padding-right: 35rpx;
+  padding-left: 35rpx;
+}
+.p-x-40 {
+  padding-right: 40rpx;
+  padding-left: 40rpx;
+}
+
+// 垂直方向内边距
+.p-y-5 {
+  padding-top: 5rpx;
+  padding-bottom: 5rpx;
+}
+.p-y-10 {
+  padding-top: 10rpx;
+  padding-bottom: 10rpx;
+}
+.p-y-15 {
+  padding-top: 15rpx;
+  padding-bottom: 15rpx;
+}
+.p-y-20 {
+  padding-top: 20rpx;
+  padding-bottom: 20rpx;
+}
+.p-y-25 {
+  padding-top: 25rpx;
+  padding-bottom: 25rpx;
+}
+.p-y-30 {
+  padding-top: 30rpx;
+  padding-bottom: 30rpx;
+}
+.p-y-35 {
+  padding-top: 35rpx;
+  padding-bottom: 35rpx;
+}
+.p-y-40 {
+  padding-top: 40rpx;
+  padding-bottom: 40rpx;
+}
+.relative {
+  position: relative;
+}
+.absolute {
+  position: absolute;
+}
+.fixed {
+  position: fixed;
+}

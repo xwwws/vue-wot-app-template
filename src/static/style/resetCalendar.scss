@@ -1,0 +1,29 @@
+// wd-calendar 样式调整
+:deep(.wd-calendar) {
+  .wd-cell__wrapper {
+    gap: 10rpx;
+    align-items: center;
+    justify-content: center;
+
+    .wd-cell__left {
+      min-width: auto !important;
+      max-width: max-content !important;
+    }
+
+    .wd-cell__body {
+      padding: 5rpx 20rpx;
+      border: 1px solid #e6e6e6;
+      border-radius: 200rpx;
+
+      .wd-icon-arrow-right {
+        &:before {
+          transform: rotate(90deg);
+        }
+      }
+    }
+  }
+}
+
+:deep(.wd-calendar__label.is-required::after) {
+  top: 18rpx;
+}

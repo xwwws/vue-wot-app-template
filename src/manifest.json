@@ -1,0 +1,573 @@
+{
+  "name": "多能运货主版",
+  "appid": "__UNI__C61D11F",
+  "description": "",
+  "versionName": "1.0.11",
+  "versionCode": 26010801,
+  "transformPx": false,
+  "app-plus": {
+    "usingComponents": true,
+    "nvueStyleCompiler": "uni-app",
+    "compilerVersion": 3,
+    "compatible": {
+      "ignoreVersion": true
+    },
+    "modules": {
+      "Camera": {},
+      "Push": {}
+    },
+    "safearea": {
+      "bottom": {
+        "offset": "none"
+      }
+    },
+    "confusion": {
+      "description": "UniApp 代码混淆配置 - 应用ID: __UNI__F6E9FE3",
+      "resource": false,
+      "source": true,
+      "level": 2,
+      "compress": true,
+      "compact": true,
+      "reserve": [
+        "uni",
+        "UniApp",
+        "getApp",
+        "getCurrentPages",
+        "requirePlugin",
+        "wx",
+        "tt",
+        "my",
+        "swan",
+        "qy",
+        "jd",
+        "ks",
+        "qq",
+        "xiaomi",
+        "Vue",
+        "createApp",
+        "ref",
+        "reactive",
+        "computed",
+        "watch",
+        "watchEffect",
+        "onMounted",
+        "onUnmounted",
+        "onUpdated",
+        "onBeforeMount",
+        "onBeforeUnmount",
+        "onBeforeUpdate",
+        "onActivated",
+        "onDeactivated",
+        "defineProps",
+        "defineEmits",
+        "defineExpose",
+        "withDefaults",
+        "useSlots",
+        "useAttrs",
+        "useCssModule",
+        "useCssVars",
+        "require",
+        "exports",
+        "module",
+        "define",
+        "import",
+        "export",
+        "__require",
+        "__webpack_require__",
+        "__webpack_exports__",
+        "requirejs",
+        "define.amd",
+        "module.exports",
+        "global",
+        "globalThis",
+        "window",
+        "self",
+        "document",
+        "navigator",
+        "location",
+        "history",
+        "localStorage",
+        "sessionStorage",
+        "console",
+        "JSON",
+        "Promise",
+        "Math",
+        "Date",
+        "RegExp",
+        "Error",
+        "Object",
+        "Array",
+        "String",
+        "Number",
+        "Boolean",
+        "Function",
+        "Symbol",
+        "Map",
+        "Set",
+        "WeakMap",
+        "WeakSet",
+        "Proxy",
+        "Reflect",
+        "setTimeout",
+        "clearTimeout",
+        "setInterval",
+        "clearInterval",
+        "setImmediate",
+        "clearImmediate",
+        "requestAnimationFrame",
+        "cancelAnimationFrame",
+        "Promise",
+        "async",
+        "await",
+        "plus",
+        "plusReady",
+        "plus.runtime",
+        "plus.webview",
+        "plus.navigator",
+        "plus.audio",
+        "plus.camera",
+        "plus.gallery",
+        "plus.maps",
+        "plus.messaging",
+        "plus.orientation",
+        "plus.proximity",
+        "plus.push",
+        "plus.share",
+        "plus.storage",
+        "plus.zip",
+        "plus.barcode",
+        "plus.accelerometer",
+        "plus.contacts",
+        "plus.device",
+        "plus.downloader",
+        "plus.fingerprint",
+        "onLoad",
+        "onShow",
+        "onHide",
+        "onUnload",
+        "onReady",
+        "onPullDownRefresh",
+        "onReachBottom",
+        "onPageScroll",
+        "onTabItemTap",
+        "onShareAppMessage",
+        "onShareTimeline",
+        "onAddToFavorites",
+        "onNavigationBarButtonTap",
+        "onBackPress",
+        "onThemeChange",
+        "onResize",
+        "created",
+        "mounted",
+        "updated",
+        "beforeDestroy",
+        "destroyed",
+        "onLaunch",
+        "onError",
+        "onPageNotFound",
+        "onUnhandledRejection",
+        "XMLHttpRequest",
+        "fetch",
+        "WebSocket",
+        "FormData",
+        "Blob",
+        "File",
+        "api",
+        "request",
+        "http",
+        "utils",
+        "helper",
+        "common",
+        "store",
+        "vuex",
+        "pinia",
+        "router",
+        "route",
+        "user",
+        "member",
+        "order",
+        "product",
+        "cart",
+        "config",
+        "constant",
+        "enum",
+        "type"
+      ],
+      "exclude": [
+        "node_modules/**",
+        "unpackage/**",
+        "dist/**",
+        ".hbuilderx/**",
+        ".git/**",
+        ".vscode/**",
+        ".idea/**",
+        "**/package.json",
+        "**/vue.config.js",
+        "**/vite.config.js",
+        "**/*.config.js",
+        "**/*.config.ts",
+        "**/main.js",
+        "**/main.ts",
+        "**/App.vue",
+        "**/app.js",
+        "**/app.ts",
+        "**/*.vue",
+        "**/pages/**/*.vue",
+        "**/components/**/*.vue",
+        "**/*.css",
+        "**/*.scss",
+        "**/*.sass",
+        "**/*.less",
+        "**/*.stylus",
+        "**/*.styl",
+        "**/*.png",
+        "**/*.jpg",
+        "**/*.jpeg",
+        "**/*.gif",
+        "**/*.svg",
+        "**/*.ico",
+        "**/*.mp3",
+        "**/*.mp4",
+        "**/*.wav",
+        "**/*.ttf",
+        "**/*.woff",
+        "**/*.woff2",
+        "**/*.json",
+        "**/*.xml",
+        "**/*.yml",
+        "**/*.yaml",
+        "**/uni-*.js",
+        "**/@dcloudio/**",
+        "**/uni_modules/**"
+      ],
+      "debug": false,
+      "advanced": {
+        "controlFlowFlattening": false,
+        "stringArray": true,
+        "stringArrayEncoding": ["none"],
+        "identifierNamesGenerator": "mangled",
+        "renameGlobals": false,
+        "selfDefending": true,
+        "debugProtection": false,
+        "deadCodeInjection": false
+      }
+    },
+    "distribute": {
+      "android": {
+        "targetSdkVersion": 34,
+        "permissions": [
+          "<uses-permission android:name=\"android.permission.CHANGE_NETWORK_STATE\"/>",
+          "<uses-permission android:name=\"android.permission.MOUNT_UNMOUNT_FILESYSTEMS\"/>",
+          "<uses-permission android:name=\"android.permission.VIBRATE\"/>",
+          "<uses-permission android:name=\"android.permission.READ_LOGS\"/>",
+          "<uses-permission android:name=\"android.permission.ACCESS_WIFI_STATE\"/>",
+          "<uses-feature android:name=\"android.hardware.camera.autofocus\"/>",
+          "<uses-permission android:name=\"android.permission.ACCESS_NETWORK_STATE\"/>",
+          "<uses-permission android:name=\"android.permission.CAMERA\"/>",
+          "<uses-permission android:name=\"android.permission.GET_ACCOUNTS\"/>",
+          "<uses-permission android:name=\"android.permission.READ_PHONE_STATE\"/>",
+          "<uses-permission android:name=\"android.permission.CHANGE_WIFI_STATE\"/>",
+          "<uses-permission android:name=\"android.permission.WAKE_LOCK\"/>",
+          "<uses-permission android:name=\"android.permission.FLASHLIGHT\"/>",
+          "<uses-feature android:name=\"android.hardware.camera\"/>",
+          "<uses-permission android:name=\"android.permission.WRITE_SETTINGS\"/>",
+          "<uses-permission android:name=\"android.permission.CALL_PHONE\"/>"
+        ],
+        "abiFilters": ["armeabi-v7a", "arm64-v8a", "x86"],
+        "enableOAID": false,
+        "optimization": {
+          "obfuscation": true,
+          "keepAttrs": ["uni", "getApp", "wx", "Vue"]
+        }
+      },
+      "ios": {
+        "dSYMs": false,
+        "idfa": true,
+        "privacyDescription": {
+          "NSPhotoLibraryUsageDescription": "多能运用户认证、上传货物图片等核心功能模块需要访问您的相册，相册授权将帮助您进行图片上传或下载。我们承诺，您的图片信息仅用于实现上述功能，不会被用于任何其他目的或分享给第三方。",
+          "NSPhotoLibraryAddUsageDescription": "多能运用户认证、上传货物图片等核心功能模块需要访问您的相册，相册授权将帮助您进行图片上传或下载。我们承诺，您的图片信息仅用于实现上述功能，不会被用于任何其他目的或分享给第三方。",
+          "NSCameraUsageDescription": "多能运用户认证上传、货物图片等核心功能模块需要访问您的相册，相册授权将帮助您进行图片上传或下载。我们承诺，您的图片信息仅用于实现上述功能，不会被用于任何其他目的或分享给第三方。",
+          "NSLocationWhenInUseUsageDescription": "多能运订单追踪、发货地填写等核心功能模块需要访问您当前位置，位置授权将帮助您进行订单追踪、货物运行轨迹记录。我们承诺，您的位置信息仅用于实现上述功能，不会被用于任何其他目的或分享给第三方。",
+          "NSLocationAlwaysUsageDescription": "多能运订单追踪、发货地填写等核心功能模块需要访问您当前位置，位置授权将帮助您进行订单追踪、货物运行轨迹记录。我们承诺，您的位置信息仅用于实现上述功能，不会被用于任何其他目的或分享给第三方。",
+          "NSLocationAlwaysAndWhenInUseUsageDescription": "多能运订单追踪、发货地填写等核心功能模块需要访问您当前位置，位置授权将帮助您进行订单追踪、货物运行轨迹记录。我们承诺，您的位置信息仅用于实现上述功能，不会被用于任何其他目的或分享给第三方。",
+          "NSUserTrackingUsageDescription": "多能运订单追踪、发货地填写等核心功能模块需要访问您当前位置，位置授权将帮助您进行订单追踪、货物运行轨迹记录。我们承诺，您的位置信息仅用于实现上述功能，不会被用于任何其他目的或分享给第三方。"
+        }
+      },
+      "sdkConfigs": {
+        "maps": {
+          "amap": {
+            "name": "amap_WoGyAaQnHo",
+            "appkey_ios": "0769f3a165e087e3fa8e6a6f62fcf721",
+            "appkey_android": "ecb239f1c794560a773ee52db3b6bf8f"
+          }
+        },
+        "share": {
+          "weixin": {
+            "appid": "",
+            "UniversalLinks": ""
+          }
+        },
+        "push": {},
+        "geolocation": {},
+        "oauth": {
+          "weixin": {
+            "appid": "wx820d7feae58085b0",
+            "UniversalLinks": ""
+          }
+        }
+      },
+      "splashscreen": {
+        "alwaysShowBeforeRender": true,
+        "waiting": true,
+        "autoclose": true,
+        "delay": 0,
+        "androidStyle": "default",
+        "iosStyle": "common",
+        "android": {
+          "hdpi": "src/static/img/bootinterface.png",
+          "xhdpi": "src/static/img/bootinterface.png",
+          "xxhdpi": "src/static/img/bootinterface.png"
+        },
+        "useOriginalMsgbox": true
+      },
+      "optimization": {
+        "subPackages": false,
+        "prefetch": false
+      },
+      "icons": {
+        "android": {
+          "hdpi": "unpackage/res/icons/72x72.png",
+          "xhdpi": "unpackage/res/icons/96x96.png",
+          "xxhdpi": "unpackage/res/icons/144x144.png",
+          "xxxhdpi": "unpackage/res/icons/192x192.png"
+        },
+        "ios": {
+          "appstore": "unpackage/res/icons/1024x1024.png",
+          "ipad": {
+            "app": "unpackage/res/icons/76x76.png",
+            "app@2x": "unpackage/res/icons/152x152.png",
+            "notification": "unpackage/res/icons/20x20.png",
+            "notification@2x": "unpackage/res/icons/40x40.png",
+            "proapp@2x": "unpackage/res/icons/167x167.png",
+            "settings": "unpackage/res/icons/29x29.png",
+            "settings@2x": "unpackage/res/icons/58x58.png",
+            "spotlight": "unpackage/res/icons/40x40.png",
+            "spotlight@2x": "unpackage/res/icons/80x80.png"
+          },
+          "iphone": {
+            "app@2x": "unpackage/res/icons/120x120.png",
+            "app@3x": "unpackage/res/icons/180x180.png",
+            "notification@2x": "unpackage/res/icons/40x40.png",
+            "notification@3x": "unpackage/res/icons/60x60.png",
+            "settings@2x": "unpackage/res/icons/58x58.png",
+            "settings@3x": "unpackage/res/icons/87x87.png",
+            "spotlight@2x": "unpackage/res/icons/80x80.png",
+            "spotlight@3x": "unpackage/res/icons/120x120.png"
+          }
+        }
+      }
+    },
+    "nativePlugins": {
+      "JG-JCore": {
+        "JPUSH_APPKEY_ANDROID": "7dd0237490bd36f8b0ff8d09",
+        "JPUSH_APPKEY_IOS": "7dd0237490bd36f8b0ff8d09",
+        "JPUSH_CHANNEL_ANDROID": "",
+        "JPUSH_CHANNEL_IOS": "",
+        "__plugin_info__": {
+          "name": "极光推送 JCore 官方 SDK",
+          "description": "极光推送 JCore 官方 SDK HBuilder 插件版本",
+          "platforms": "Android,iOS",
+          "url": "https://ext.dcloud.net.cn/plugin?id=4028",
+          "android_package_name": "com.appNickName.owner",
+          "ios_bundle_id": "com.appNickName.owner",
+          "isCloud": true,
+          "bought": 1,
+          "pid": "4028",
+          "parameters": {
+            "JPUSH_APPKEY_ANDROID": {
+              "des": "[Android]极光portal配置应用信息时分配的AppKey",
+              "key": "7dd0237490bd36f8b0ff8d09",
+              "value": ""
+            },
+            "JPUSH_APPKEY_IOS": {
+              "des": "[iOS]极光portal配置应用信息时分配的AppKey",
+              "key": "7dd0237490bd36f8b0ff8d09",
+              "value": ""
+            },
+            "JPUSH_CHANNEL_ANDROID": {
+              "des": "[Android]用于统计分发渠道，不需要可填默认值developer-default",
+              "key": "JPUSH_CHANNEL",
+              "value": ""
+            },
+            "JPUSH_CHANNEL_IOS": {
+              "des": "[iOS]用于统计分发渠道，不需要可填默认值developer-default",
+              "key": "JCore:CHANNEL",
+              "value": ""
+            }
+          }
+        }
+      },
+      "JG-JPush": {
+        "JPUSH_ADVERTISINGID_IOS": "",
+        "JPUSH_DEFAULTINITJPUSH_IOS": "true",
+        "JPUSH_GOOGLE_API_KEY": "",
+        "JPUSH_GOOGLE_APP_ID": "",
+        "JPUSH_GOOGLE_PROJECT_ID": "",
+        "JPUSH_GOOGLE_PROJECT_NUMBER": "",
+        "JPUSH_GOOGLE_STORAGE_BUCKET": "",
+        "JPUSH_HONOR_APPID": "104533553",
+        "JPUSH_HUAWEI_APPID": "",
+        "JPUSH_ISPRODUCTION_IOS": "true",
+        "JPUSH_MEIZU_APPID": "",
+        "JPUSH_MEIZU_APPKEY": "",
+        "JPUSH_OPPO_APPID": "OP-36601513",
+        "JPUSH_OPPO_APPKEY": "OP-c72a6b301d37433aafecbf0044c4101c",
+        "JPUSH_OPPO_APPSECRET": "OP-29f1662db7b842088f83eb6849fc5cf7",
+        "JPUSH_VIVO_APPID": "",
+        "JPUSH_VIVO_APPKEY": "",
+        "JPUSH_XIAOMI_APPID": "",
+        "JPUSH_XIAOMI_APPKEY": "",
+        "__plugin_info__": {
+          "name": "极光推送 JPush 官方 SDK",
+          "description": "极光推送JPush官方SDK HBuilder插件版本",
+          "platforms": "Android,iOS",
+          "url": "https://ext.dcloud.net.cn/plugin?id=4035",
+          "android_package_name": "com.appNickName.owner",
+          "ios_bundle_id": "com.appNickName.owner",
+          "isCloud": true,
+          "bought": 1,
+          "pid": "4035",
+          "parameters": {
+            "JPUSH_ADVERTISINGID_IOS": {
+              "des": "[iOS]广告标识符（IDFA）如果不需要使用IDFA，可不填",
+              "key": "JPush:ADVERTISINGID",
+              "value": ""
+            },
+            "JPUSH_DEFAULTINITJPUSH_IOS": {
+              "des": "[iOS]是否默认初始化，是填true，不是填false或者不填",
+              "key": "JPush:DEFAULTINITJPUSH",
+              "value": ""
+            },
+            "JPUSH_GOOGLE_API_KEY": {
+              "des": "厂商google api_key,示例:g-12346578",
+              "key": "google_api_key",
+              "value": ""
+            },
+            "JPUSH_GOOGLE_APP_ID": {
+              "des": "厂商google mobilesdk_app_id,示例：g-12346578",
+              "key": "google_app_id",
+              "value": ""
+            },
+            "JPUSH_GOOGLE_PROJECT_ID": {
+              "des": "厂商google project_id ,示例：g-12346578",
+              "key": "project_id",
+              "value": ""
+            },
+            "JPUSH_GOOGLE_PROJECT_NUMBER": {
+              "des": "厂商google project_number,示例：g-12346578",
+              "key": "gcm_defaultSenderId",
+              "value": ""
+            },
+            "JPUSH_GOOGLE_STORAGE_BUCKET": {
+              "des": "厂商google storage_bucket,示例：g-12346578",
+              "key": "google_storage_bucket",
+              "value": ""
+            },
+            "JPUSH_HONOR_APPID": {
+              "des": "104533553",
+              "key": "com.appNickName.owner.104533553",
+              "value": ""
+            },
+            "JPUSH_HUAWEI_APPID": {
+              "des": "厂商HUAWEI-appId,示例：appid=12346578",
+              "key": "com.huawei.hms.client.appid",
+              "value": ""
+            },
+            "JPUSH_ISPRODUCTION_IOS": {
+              "des": "[iOS]是否是生产环境，是填true，不是填false或者不填",
+              "key": "JPush:ISPRODUCTION",
+              "value": ""
+            },
+            "JPUSH_MEIZU_APPID": {
+              "des": "厂商MEIZU-appId,示例：MZ-12345678",
+              "key": "MEIZU_APPID",
+              "value": ""
+            },
+            "JPUSH_MEIZU_APPKEY": {
+              "des": "厂商MEIZU-appKey,示例：MZ-12345678",
+              "key": "MEIZU_APPKEY",
+              "value": ""
+            },
+            "JPUSH_OPPO_APPID": {
+              "des": "厂商OPPO-appId,示例：OP-12345678",
+              "key": "OPPO_APPID",
+              "value": ""
+            },
+            "JPUSH_OPPO_APPKEY": {
+              "des": "厂商OPPO-appkey,示例：OP-12345678",
+              "key": "OPPO_APPKEY",
+              "value": ""
+            },
+            "JPUSH_OPPO_APPSECRET": {
+              "des": "厂商OPPO-appSecret,示例：OP-12345678",
+              "key": "OPPO_APPSECRET",
+              "value": ""
+            },
+            "JPUSH_VIVO_APPID": {
+              "des": "厂商VIVO-appId,示例：12345678",
+              "key": "com.vivo.push.app_id",
+              "value": ""
+            },
+            "JPUSH_VIVO_APPKEY": {
+              "des": "厂商VIVO-appkey,示例：12345678",
+              "key": "com.vivo.push.api_key",
+              "value": ""
+            },
+            "JPUSH_XIAOMI_APPID": {
+              "des": "厂商XIAOMI-appId,示例：MI-12345678",
+              "key": "XIAOMI_APPID",
+              "value": ""
+            },
+            "JPUSH_XIAOMI_APPKEY": {
+              "des": "厂商XIAOMI-appKey,示例：MI-12345678",
+              "key": "XIAOMI_APPKEY",
+              "value": ""
+            }
+          }
+        }
+      }
+    }
+  },
+  "quickapp": {},
+  "mp-weixin": {
+    "appid": "",
+    "setting": {
+      "urlCheck": false
+    },
+    "usingComponents": true
+  },
+  "mp-alipay": {
+    "usingComponents": true
+  },
+  "mp-baidu": {
+    "usingComponents": true
+  },
+  "mp-toutiao": {
+    "usingComponents": true
+  },
+  "uniStatistics": {
+    "enable": false
+  },
+  "vueVersion": "3",
+  "h5": {
+    "sdkConfigs": {
+      "maps": {
+        "amap": {
+          "key": "107f27d910f780f36ede8f51c57058ad",
+          "securityJsCode": "ab7bc3c886bdc552ec4d79e917daacc9",
+          "serviceHost": ""
+        }
+      }
+    }
+  }
+}
